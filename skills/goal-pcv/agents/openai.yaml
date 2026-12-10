@@ -1,0 +1,6 @@
+interface:
+  display_name: "Goal PCV"
+  short_description: "Plan, code, verify, review, and ship"
+  default_prompt: "Use $goal-pcv to run this engineering task through the plan-code-verify loop."
+policy:
+  allow_implicit_invocation: false

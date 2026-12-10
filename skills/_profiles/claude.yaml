@@ -1,0 +1,8 @@
+harness: claude
+models:
+  main:
+    family: opus
+  independent:
+    family: opus
+  independent_fallback:
+    family: sonnet
