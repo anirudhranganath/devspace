@@ -1,0 +1,192 @@
+# Agent setup
+
+Set up the shared `goal-pcv`, `pr-review`, and `ani-design` skills for Codex or Claude Code,
+plus the external Grilling and Ponytail skills. These are opt-in instructions;
+cloning this repo changes no agent settings or installed skills.
+
+## What to install
+
+| Component | Source | Purpose |
+| --- | --- | --- |
+| `goal-pcv` | This repo's `skills/goal-pcv/` | Plan, implement, verify, and ship a draft PR |
+| `pr-review` | This repo's `skills/pr-review/` | Combine its review with Ponytail review, verify findings, and draft comments |
+| `ani-design` | This repo's `skills/ani-design/` | Capture the grilling discussion in the project's usual design-doc tool |
+| `_profiles` | This repo's `skills/_profiles/` | Model choices shared by the adapters |
+| `grill-me` and `grilling` | [Matt Pocock's skills](https://www.aihero.dev/skills-grill-me) | Explore decisions before implementation |
+| Full Ponytail plugin | [Dietrich Gebert's Ponytail](https://github.com/DietrichGebert/ponytail) | Implementation guidance, review and companion skills, and native integration |
+
+Third-party skills stay upstream; no copies are bundled here. The AI Hero guide
+installs both `grill-me` and its `grilling` dependency. The workflow and review
+skills use the model-independent instructions in this repo, with harness-specific
+adapters. `_profiles` contains instructions for model selection, not native app
+configuration.
+
+`goal-pcv` and `pr-review` include `references/output-style.md`. Keep it when
+copying either skill. It sets ASD-STE100 English at approximately a 10th-grade
+reading level for new prose, including reports, feedback, blockers, comments,
+and documentation. Independent agents receive the same guidance. Executable
+syntax, identifiers, exact contracts, quoted evidence, and report fields remain
+unchanged. `ani-design` includes this writing preference in its own instructions.
+
+## Prerequisites
+
+- A working Codex or Claude Code setup with the models in its profile available.
+  `goal-pcv` needs fresh independent subagents for verification; its main session
+  performs planning, implementation, documentation, validation, and fixes.
+- Git, plus authenticated GitHub CLI (`gh`) when reviewing remote PRs or shipping.
+  Use `gh auth status` to check existing authentication. Keep credentials outside
+  this repo.
+- Node.js 22.20 or later and npm/npx for the external skill commands below, per
+  the [skills CLI requirements](https://github.com/vercel-labs/skills#install-a-skill).
+  Ponytail's lifecycle hooks also need `node` on the agent process's PATH.
+- The target project's validation tools and access to any supplied issue-tracker
+  or design links. An issue tracker, such as Linear or Jira, is not mandatory when
+  no issue is linked.
+
+## 1. Copy the local workflow bundle
+
+Review the files first. Run this from the devspace repo root. Choose one target;
+repeat for the other agent if needed. This backs up existing entries, including
+symlinks, before copying. It does not modify their symlink targets.
+
+```bash
+# Codex target. For Claude Code, use the commented assignment instead.
+agent_skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+# agent_skills_dir="$HOME/.claude/skills"
+
+(
+  set -eu
+  for name in goal-pcv pr-review ani-design _profiles; do
+    test -d "skills/$name"
+  done
+  agent_backup_dir="$(mktemp -d "$HOME/.devspace-agent-backup.XXXXXX")"
+  mkdir -p "$agent_skills_dir"
+  for name in goal-pcv pr-review ani-design _profiles; do
+    if [ -e "$agent_skills_dir/$name" ] || [ -L "$agent_skills_dir/$name" ]; then
+      mv "$agent_skills_dir/$name" "$agent_backup_dir/$name"
+    fi
+    cp -R "skills/$name" "$agent_skills_dir/$name"
+  done
+  printf 'Previous skill entries: %s\n' "$agent_backup_dir"
+)
+```
+
+Keep `_profiles`, `goal-pcv`, and `pr-review` as siblings. Copy each skill's complete
+directory, including references, adapters, and discovery metadata. Installing
+only its `SKILL.md` breaks the supporting references. Use the manual bundle copy
+above for these local skills so the sibling profiles are retained.
+`ani-design` is self-contained and can also be copied on its own; it has no
+adapter or model-profile dependency.
+
+To undo the copy, move the newly installed entries aside and restore the entries
+from the printed backup directory. If an entry had no previous backup, leave it
+absent. Back up the bundle again before applying future updates.
+
+## 2. Install Grilling
+
+The commands below use the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+to install selected upstream skills globally for both agents. Remove either
+agent name if you only use one. Review existing installations and back up any
+customized copies before running the installer. Review its prompts. These commands
+fetch current upstream content rather than restore a pinned version.
+
+```bash
+npx skills@latest add mattpocock/skills \
+  --skill grill-me --skill grilling --global --agent codex claude-code --copy
+```
+
+`grill-me` calls `grilling`; if the host cannot run that wrapper, explicitly ask
+it to load and follow the `grilling` skill.
+
+The CLI manages its own agent installation paths; see its
+[agent directory reference](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+Those paths may differ from the manual local-bundle target above. To check skills
+managed by the CLI, run `npx skills@latest list -g`; inspect the manual bundle in
+the directory you selected separately.
+
+## 3. Install the full Ponytail plugin
+
+Use the author's native plugin setup below, verified against its
+[installation guide](https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md).
+This includes Ponytail's companion skills and lifecycle integration, not just its
+main prompt. If you already have it installed, confirm it is enabled and exposes
+both the main and review skills. Back up and retire duplicate standalone copies
+through their original installer before switching to the plugin.
+
+For Codex, run these in a terminal:
+
+```bash
+codex plugin marketplace add DietrichGebert/ponytail
+codex plugin add ponytail@ponytail
+```
+
+Then open `/hooks` in Codex, review the two lifecycle hooks, and trust them if
+you accept them. Start a new thread; restart the desktop app if using it.
+
+For Claude Code, send these as **two separate prompts** inside Claude Code:
+
+```text
+/plugin marketplace add DietrichGebert/ponytail
+```
+
+```text
+/plugin install ponytail@ponytail
+```
+
+Start a fresh session and verify the plugin's skills are available. Keep any
+existing unrelated hooks and settings. Plugin setup is performed through the host;
+this repo does not write native hook configuration files.
+
+## 4. Check discovery and use the skills
+
+Start a fresh agent session and ask it to list the available skills. Confirm it
+can find `goal-pcv`, `pr-review`, `ani-design`, `grill-me`, `grilling`, and the plugin's main and
+review skills (`ponytail:ponytail` and `ponytail:ponytail-review`, or their exposed
+host names). Confirm there is one active Ponytail install.
+Ask it to read its `goal-pcv` adapter and linked profile without starting the
+workflow. Confirm the profile's model families resolve to supported models;
+unknown main-session settings alone should not cause a model warning.
+
+| Task | Codex | Claude Code |
+| --- | --- | --- |
+| Discuss an idea | `$grill-me <idea>` | `/grill-me <idea>` |
+| Capture the agreed design | `$ani-design` | `/ani-design` |
+| Enable Ponytail full mode | `$ponytail:ponytail full` | `/ponytail full` |
+| Small implementation | `$goal-pcv light: <task>` | `/goal-pcv light: <task>` |
+| Larger implementation | `$goal-pcv full: <task>` | `/goal-pcv full: <task>` |
+| Independent PR review | `$pr-review <PR URL>` | `/pr-review <PR URL>` |
+| Ponytail review alone | `$ponytail:ponytail-review <PR URL>` | `/ponytail-review <PR URL>` |
+
+Use the exact skill names exposed by your host if they differ from these examples.
+Grilling is a separate discussion step; it is not automatically added to
+`goal-pcv`. Finish the decisions, then explicitly request implementation.
+
+Use `ani-design` between the discussion and implementation when you want a design
+doc. It discovers the usual destination and reads relevant examples, including
+your own where available. It uses only the discussion's supported decisions,
+keeps open questions visible, and writes from high level to low level in brief
+ASD-STE100 English at approximately a 10th-grade reading level. Supply the
+destination or examples if the agent cannot discover them. It creates the doc
+without starting implementation or creating tasks.
+
+`goal-pcv` loads Ponytail's main skill in full mode for planning and implementation
+unless you select another mode or disable it. Its full-lane PR review calls
+`pr-review`, which must run Ponytail's review skill on the same diff in both of
+its review lanes. Findings are refuted, scored, and deduplicated into one report;
+Ponytail's own verdict does not bypass approval or shipping gates. A missing
+Ponytail review skill makes the review incomplete. `goal-pcv` light lane still
+skips the PR review stage, as defined by the shared workflow.
+
+`goal-pcv` discovers the current project's shipping skill and conventions. Supply
+task constraints, acceptance criteria, and any issue or design links. Full lane
+asks for links or an explicit `none`, then plan approval unless you waive it.
+Shipping requires verification PASS; PRs stay draft. Review comments remain drafts
+unless you explicitly authorize posting. Installing skills grants no additional
+permissions.
+
+## Other agents
+
+Cursor, Gemini, and other harnesses need their own profile, per-skill adapters,
+and any discovery metadata their host requires before using this workflow bundle.
+See the [root README](../README.md#agent-skills). Installing an external skill for
+one of those agents does not add the missing workflow adapters automatically.

@@ -1,0 +1,11 @@
+harness: codex
+models:
+  main:
+    family: sol
+    reasoning: high
+  independent:
+    family: sol
+    reasoning: high
+  independent_fallback:
+    family: terra
+    reasoning: high

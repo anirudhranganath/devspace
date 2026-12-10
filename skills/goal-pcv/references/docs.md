@@ -1,0 +1,17 @@
+# Comment and doc pass
+
+Read [output-style.md](output-style.md) for all new wording. Repository documentation guides still govern required structure, terminology, and content; this writing preference governs the prose. Preserve exact examples and evidence when they are being quoted.
+
+Full lane only, in the main loop after implementation and before each verification attempt. Use the task, plan, issue, design context, implementation history, and cumulative Displaced vocabulary directly.
+
+Discover and read the target repository's documentation guides or skills for the prose being changed, including comments, READMEs, SKILL.md, AGENTS.md, runbooks, and internal or public docs. Existing guides govern required structure and content; this reference governs factual verification and scope. If no documentation guide exists, follow nearby prose conventions and keep factual corrections minimal. If instructions conflict, stop and ask the user with both exact source paths and conflicting instructions. If a repository guide requires a missing or unreadable skill, stop and ask for guidance.
+
+Use the uncommitted diff when present, and the full change against the default branch's merge base to cover earlier rounds and commits. State the base. Review comments in or adjacent to changed hunks, removed comments, affected module headers, and changed symbols' doc comments, including tests. Include code-adjacent prose and docs the change makes stale; do not audit whole unrelated files.
+
+- Trace every in-scope factual claim against current code. Grep touched files for Displaced vocabulary and inspect removed comments for constraints still needed. Correct false claims that still earn documentation; restore removed constraints only when still applicable. New comments explain only a non-obvious why.
+- For published docs, runbooks, and equivalent pages, factual corrections require unambiguous code and intent evidence. Check changed sections' commands, paths, flags, environment variables, behavior, ownership, and failure cases, and affected untouched sections in the same file. A documented command must work for every case the page covers; identify conditionally required flags. Leave uncertain facts untouched and raise precise questions.
+- Follow the governing guides for required content and structure, and output-style.md for wording. Keep factual corrections minimal; apply style changes only to new or substantially rewritten prose. If correction requires restructuring or new scope, report it for a decision.
+- Use the active harness's supported editing tools. Make prose-only edits; inspect the pass's diff to confirm no logic or configuration changed. Run scoped formatting/lint when edited prose requires it, and relevant checks when docstrings, doctests, or suppressions can affect behavior. Record those results in the implementation report before verification.
+- Investigate suspicious consequential claims with current code first, then local dependency source if necessary. Do not repair the environment or install packages for this pass. Bound investigation to about 30 tool calls total; label unchecked claims UNVERIFIED and surface them rather than guessing. An unresolved factual claim required for acceptance blocks completion of the pass.
+
+Add comment/doc changes, the diff base, claims and evidence (group routine claims per file with a count), unresolved findings, and questions to the implementation report's existing sections. Refresh Displaced vocabulary before verification. There is no separate post-PR comment commit.
