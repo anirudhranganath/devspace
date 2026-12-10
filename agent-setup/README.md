@@ -1,7 +1,7 @@
 # Agent setup
 
 Set up the shared `goal-pcv`, `pr-review`, and `ani-design` skills for Codex or Claude Code,
-plus the external Grilling and Ponytail skills. These are opt-in instructions;
+plus Grilling, Ponytail, and the upstream skills listed below. These are opt-in instructions;
 cloning this repo changes no agent settings or installed skills.
 
 ## What to install
@@ -13,6 +13,7 @@ cloning this repo changes no agent settings or installed skills.
 | `ani-design` | This repo's `skills/ani-design/` | Capture the grilling discussion in the project's usual design-doc tool |
 | `_profiles` | This repo's `skills/_profiles/` | Model choices shared by the adapters |
 | `grill-me` and `grilling` | [Matt Pocock's skills](https://www.aihero.dev/skills-grill-me) | Explore decisions before implementation |
+| Additional upstream skills | [Restore list](#additional-skills-to-restore) | Writing, debugging, testing, research, and design |
 | Full Ponytail plugin | [Dietrich Gebert's Ponytail](https://github.com/DietrichGebert/ponytail) | Implementation guidance, review and companion skills, and native integration |
 
 Third-party skills stay upstream; no copies are bundled here. The AI Hero guide
@@ -103,6 +104,29 @@ The CLI manages its own agent installation paths; see its
 Those paths may differ from the manual local-bundle target above. To check skills
 managed by the CLI, run `npx skills@latest list -g`; inspect the manual bundle in
 the directory you selected separately.
+
+### Additional skills to restore
+
+Include these Matt Pocock skills when restoring the broader setup. They are
+upstream skills, not custom skills maintained in this repo. Follow the source
+links to review and install them; no skill files are bundled here.
+
+| Skill and source | Purpose |
+| --- | --- |
+| [writing-for-agents](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md) | Write skills and agent instructions. |
+| [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md) | Diagnose bugs and performance regressions. |
+| [tdd](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md) | Use test-driven development when requested. |
+| [resolving-merge-conflicts](https://github.com/mattpocock/skills/blob/153fc1b93de6584562765cdce299324e1ff9e661/skills/engineering/resolving-merge-conflicts/SKILL.md) | Resolve merge and rebase conflicts; use the historical source noted below. |
+| [research](https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md) | Research a question using primary sources. |
+| [prototype](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md) | Test a design question with a throwaway prototype. |
+| [codebase-design](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md) | Design module interfaces and boundaries. |
+| [domain-modeling](https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md) | Define project terms and record domain decisions. |
+
+`resolving-merge-conflicts` is absent from the current upstream `main` tree.
+Its link points to a historical version that exactly matches the installed copy
+checked when this list was added. Restore it from that revision rather than
+assuming the current skill installer can find it by name. The other links follow
+upstream `main` and can change over time.
 
 ## 3. Install the full Ponytail plugin
 
