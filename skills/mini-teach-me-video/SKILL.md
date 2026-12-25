@@ -1,27 +1,32 @@
 ---
 name: mini-teach-me-video
-description: Create a researched, narrated video that teaches a concept through four levels of detail. Use for podcast-style educational video requests, with a prior-knowledge check and visual explanations; use ordinary teaching for text-only requests.
+description: Create a researched, narrated teaching video at the user's chosen depth. Use for podcast-style educational video requests, with depth and prior-knowledge checks and visual explanations; use ordinary teaching for text-only requests.
 ---
 
 # Mini teach me: video
 
 Create an actual podcast-style teaching video, with clear narration and useful
-visuals. Teach the requested concept from the problem to its detailed mechanism.
+visuals. Explain the requested concept at the depth the user needs.
 Keep it entertaining through curiosity, a concrete example, and clear reveals.
 Keep every explanation precise.
 
 ## 1. Establish the learning brief
 
 Use the user's topic, purpose, and prior answers. If the topic is missing, ask for
-it. Identify the prerequisite concepts without assuming the user knows them.
-When prior knowledge is unclear, offer one short list grouped by the four levels
-below. Ask the user to mark concepts as new, familiar, or worth a short recap.
-Wait for an answer when asking; do not guess that silence means familiarity.
-If the user asks you to proceed without questions, state a beginner baseline.
+it. If depth is not already clear, ask how deep the user wants to go: an overall
+problem overview, a system/service overview, a file-level explanation, or a small
+component in detail. Adapt these choices to the topic. Not every problem needs
+every level. Wait for the answer when asking; reuse an earlier depth choice.
 
-Keep a per-concept knowledge map. Knowing one concept at a level does not imply
-knowing the whole level. Reduce explanations only for concepts the user knows;
-keep short transitions so later details still make sense. Reuse answers from
+Identify prerequisites within the selected scope without assuming the user knows
+them. When knowledge is unclear, offer a short concept list and ask which items
+are new, familiar, or worth a recap. Do not treat silence as familiarity. If the
+user asks you to proceed without questions, state a beginner baseline and start
+with a broad overview, not an automatic dive through every level.
+
+Keep a per-concept knowledge map within the selected scope. Knowing one concept
+at a level does not imply knowing the whole level. Give known concepts a brief
+recap when needed; keep transitions clear. Omit unrelated topics. Reuse answers from
 earlier teaching or grilling rather than asking again.
 
 If a `teach` session exists, reuse its relevant mission, glossary, sources, and
@@ -42,19 +47,24 @@ Keep source links and a claim-to-source map for facts, examples, and visuals.
 Check units, causal claims, code, and the limits of analogies. Never invent a
 benchmark, business benefit, source, or certainty to make the story more exciting.
 
-Use these four chapter names and keep their order:
+Use these levels as a flexible guide to scope, not a required chapter sequence.
+The PR/monorepo examples below illustrate the idea; other topics need not map
+one-to-one to files or services.
 
-| Level | What the learner should understand |
+| Level | Example scope for a PR or monorepo |
 | --- | --- |
-| **10000 foot view** | The problem, why it matters, and the central idea in familiar terms. |
-| **1000 foot view** | The main parts, their roles, and how they work together. Define new terms. |
-| **100 foot view** | A concrete example, followed step by step through the mechanism. |
-| **10 foot view** | The precise detail that explains the example, plus a relevant limit or failure case. |
+| **10000 foot view** | The business problem, user need, and why solving it matters. |
+| **1000 foot view** | The service or directory within the larger system or monorepo. |
+| **100 foot view** | The overall file or related files and how they work together. |
+| **10 foot view** | A small concept, component, function, or precise behavior within that scope. |
 
-Use one connected example where possible. Link each level to the previous one.
-Keep all four chapter anchors when the user already knows part of the material;
-make those parts brief rather than repeating a full lesson. Select detail for the
-user's learning goal instead of listing every fact you found.
+Include only the levels needed for the chosen depth. When several levels help,
+move from broader context to narrower detail and use one connected example.
+Go deep only when the user asks or when the task is already a small concept or
+component, such as explaining one part of a PR. That narrow scope does not require
+a tour of the whole system or every implementation detail. Add only enough wider
+context to make it understandable. Omit unused chapter anchors and stop when the
+learning goal is met.
 
 ## 3. Write and curate the video
 
@@ -106,7 +116,7 @@ missing, report the blocker and any prepared material as an incomplete draft.
 Do not install software or change account settings without authorization.
 
 Play and inspect the rendered result when the tools permit it. Check speech,
-pronunciation, narration/visual timing, caption accuracy, all four chapters, small
+pronunciation, narration/visual timing, caption accuracy, the chosen depth, small
 labels, contrast, and clipping. Verify the actual file has working audio and video
 streams and opens successfully. Report any playback or inspection limits.
 

@@ -18,8 +18,8 @@ settings, and an agent workflow. Nothing is applied just by cloning this repo.
 - `skills/ani-design/`: capture a grilling session in a brief, grounded design doc
   using the project's usual documentation tool and reference structure.
 - `skills/mini-teach-me-video/`: create a researched, narrated teaching video with
-  four levels of detail and a prior-knowledge check.
-- `skills/mini-teach-me-poster/`: explain a concept at the same four levels in a
+  depth chosen by the user and a prior-knowledge check.
+- `skills/mini-teach-me-poster/`: explain a concept at the chosen depth in a
   visual poster, single-page PDF, or banner.
 - `skills/_profiles/`: model families, reasoning settings, and fallback choices
   reused by the adapters.
@@ -139,10 +139,10 @@ the corresponding slash commands.
   model-specific adapters or profile.
 
 - `mini-teach-me-video`: invoke with `$mini-teach-me-video <concept>` for a
-  podcast-style video. It researches the topic, calibrates prior knowledge, and
-  progresses through the 10000, 1000, 100, and 10 foot views.
+  podcast-style video. It researches the topic, asks how deep to go when unclear,
+  and calibrates prior knowledge. The 10000 to 10 foot views are optional guides.
 - `mini-teach-me-poster`: invoke with `$mini-teach-me-poster <concept>` for the
-  same teaching approach in a single-page PDF, poster, or banner. Both mini skills
+  same depth-aware teaching approach in a single-page PDF, poster, or banner. Both mini skills
   use ASD-STE100 English and curated visuals. Rendering needs available media or
   PDF/design tools; missing capabilities are reported rather than hidden.
 

@@ -11,7 +11,7 @@ cloning this repo changes no agent settings or installed skills.
 | `goal-pcv` | This repo's `skills/goal-pcv/` | Plan, implement, verify, and ship a draft PR |
 | `pr-review` | This repo's `skills/pr-review/` | Combine its review with Ponytail review, verify findings, and draft comments |
 | `ani-design` | This repo's `skills/ani-design/` | Capture the grilling discussion in the project's usual design-doc tool |
-| `mini-teach-me-video` | This repo's `skills/mini-teach-me-video/` | Make a narrated teaching video with four depth levels |
+| `mini-teach-me-video` | This repo's `skills/mini-teach-me-video/` | Make a narrated teaching video at the requested depth |
 | `mini-teach-me-poster` | This repo's `skills/mini-teach-me-poster/` | Make a poster, single-page PDF, or banner with the same teaching approach |
 | `_profiles` | This repo's `skills/_profiles/` | Model choices shared by the adapters |
 | `teach` | [Matt Pocock's teaching skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) | Continue a learning mission over multiple sessions |
@@ -212,13 +212,19 @@ ASD-STE100 English at approximately a 10th-grade reading level. Supply the
 destination or examples if the agent cannot discover them. It creates the doc
 without starting implementation or creating tasks.
 
-The mini teaching skills calibrate knowledge per concept and explain through
-four levels: **10000 foot view**, **1000 foot view**, **100 foot view**, and
-**10 foot view**. They cross-check central claims, curate useful visuals, and
-use official brand assets and established icon libraries when relevant. Known
-concepts get less explanation without losing the links between levels. A video
-includes narration and captions or a transcript; a poster stays legible at its
-intended size. Prepared source material is labeled incomplete if rendering fails.
+The mini teaching skills ask how deep to go when that choice is unclear and
+calibrate knowledge per concept. They use only the levels the topic needs.
+For a PR, a **10000 foot view** might cover the business problem, **1000 foot**
+the service or monorepo directory, **100 foot** the file or related files, and
+**10 foot** a small component or precise behavior. These are examples, not fixed
+mappings or required chapters. Deep detail is for an explicit request or an
+already narrow concept; a broad overview does not require a dive into code.
+
+Both skills cross-check central claims, curate useful visuals, and use official
+brand assets and established icon libraries when relevant. Known concepts get
+less explanation. A video includes narration and captions or a transcript; a
+poster stays legible at its intended size. Prepared source material is labeled
+incomplete if rendering fails.
 
 `goal-pcv` loads Ponytail's main skill in full mode for planning and implementation
 unless you select another mode or disable it. Its full-lane PR review calls

@@ -1,26 +1,31 @@
 ---
 name: mini-teach-me-poster
-description: Create a researched, single-page educational poster, PDF, or banner that explains a concept through four levels of detail. Use for visual teaching handouts and posters, with prior-knowledge calibration; use the video skill for narrated media.
+description: Create a researched educational poster, single-page PDF, or banner at the user's chosen depth. Use for visual teaching handouts and posters, with depth and prior-knowledge checks; use the video skill for narrated media.
 ---
 
 # Mini teach me: poster
 
 Create a concise visual explanation of the user's concept as a poster, banner,
-or single-page PDF. Start with the problem and guide the reader into its detailed
-mechanism. Make it interesting through a clear example and visual discovery.
+or single-page PDF. Explain the concept at the depth the user needs. Make it
+interesting through a clear example and visual discovery.
 Keep every explanation precise.
 
 ## 1. Establish the learning brief
 
 Use the user's topic, purpose, and prior answers. Ask for the topic if it is
-missing. Identify prerequisite concepts without assuming the user knows them.
-When knowledge is unclear, offer one short list grouped by the four levels below.
-Ask which concepts are new, familiar, or need a short recap. Wait for the answer
-when asking; do not treat silence as knowledge. If the user asks you to proceed
-without questions, state a beginner baseline.
+missing. If depth is not already clear, ask how deep the user wants to go: an
+overall problem overview, a system/service overview, a file-level explanation,
+or a small component in detail. Adapt these choices to the topic. Not every
+problem needs every level. Wait for the answer when asking; reuse a prior choice.
 
-Track knowledge per concept, not just per level. Keep needed definitions and
-connections; shorten only the concepts the user already knows. Reuse relevant
+Identify prerequisites within the selected scope without assuming the user knows
+them. When knowledge is unclear, offer a short concept list and ask which items
+are new, familiar, or need a recap. Do not treat silence as knowledge. If the user
+asks you to proceed without questions, state a beginner baseline and start with
+a broad overview, not an automatic dive through every level.
+
+Track knowledge per concept within the selected scope, not just per level. Keep
+needed definitions and connections; shorten known concepts and omit unrelated topics. Reuse relevant
 answers from earlier teaching or grilling. If a `teach` session exists, reuse
 its mission, glossary, sources, and learning records when relevant. Matt Pocock's
 upstream skill is named `teach`; this skill complements it and works on its own.
@@ -43,18 +48,22 @@ Keep a claim-to-source map. Check numbers, units, causal arrows, code, and the
 limits of analogies. Do not invent a statistic, business case, or technical detail
 to fill a panel. Facts and useful qualifications take priority over decoration.
 
-Keep these four named levels in a clear reading order:
+Use these levels as a flexible guide to scope, not four required panels. These
+PR/monorepo examples do not impose a one-to-one mapping on other topics.
 
-| Level | Content to curate |
+| Level | Example scope for a PR or monorepo |
 | --- | --- |
-| **10000 foot view** | State the problem, why it matters, and the central idea. |
-| **1000 foot view** | Show the main parts, their roles, and their relationships. Define new terms. |
-| **100 foot view** | Walk through one concrete example with numbered steps or a flow. |
-| **10 foot view** | Show the key precise detail and a relevant limit, edge case, or failure mode. |
+| **10000 foot view** | The business problem, user need, and why solving it matters. |
+| **1000 foot view** | The service or directory within the larger system or monorepo. |
+| **100 foot view** | The overall file or related files and how they work together. |
+| **10 foot view** | A small concept, component, function, or precise behavior within that scope. |
 
-Follow one connected example where possible. A known concept can become a short
-label or recap, but keep the four level anchors and the links between them. A
-poster is not a transcript: select the few ideas that serve the learning goal.
+Include only the levels needed for the chosen depth. Go deep only when requested
+or when explaining an already narrow concept or component, such as one part of a
+PR. Include only enough wider context to make that explanation clear; do not add
+an entire business-to-code hierarchy. Omit unused level labels and empty panels.
+If several levels help, order them from broad to narrow with one connected example.
+A poster is not a transcript: select the few ideas that serve the learning goal.
 If the scope will not fit legibly, narrow the example or ask the user to choose
 a scope; do not shrink a full lesson into unreadable text or add pages silently.
 
@@ -84,7 +93,7 @@ a supported business case. Remove information that is self-evident or redundant.
 - Curate by meaning. Group related facts and remove duplicates. Use semantic
   search or classification for large inputs when useful; check each group and
   label against the sources. Do not hide caveats to make a view look cleaner.
-- Use distinct visual depth for the four levels. Add a short caption only when
+- Use clear hierarchy for the selected scope and levels. Add a short caption only when
   the visual needs interpretation. Support accessibility with readable labels,
   sufficient contrast, and an accompanying text description; never rely on color
   or an unexplained icon alone.
@@ -101,7 +110,7 @@ when useful and feasible. HTML or editable source alone is not the finished
 poster; label it an incomplete draft if export is blocked.
 
 Render and inspect the final page at its intended viewing size. Check the page
-count, reading order, four levels, technical accuracy, fonts, clipping, whitespace,
+count, reading order, the chosen depth, technical accuracy, fonts, clipping, whitespace,
 contrast, logo quality, and legibility. Verify the exported file opens and that
 citations remain accessible. Report checks that the available tools cannot do.
 Do not install software or change account settings without authorization.
