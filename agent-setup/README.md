@@ -1,7 +1,7 @@
 # Agent setup
 
-Set up the shared `goal-pcv`, `pr-review`, and `ani-design` skills for Codex or Claude Code,
-plus Grilling, Ponytail, and the upstream skills listed below. These are opt-in instructions;
+Set up the shared workflow, design, and mini teaching skills for Codex or Claude Code,
+plus Teach, Grilling, Ponytail, and the upstream skills below. These are opt-in instructions;
 cloning this repo changes no agent settings or installed skills.
 
 ## What to install
@@ -11,7 +11,10 @@ cloning this repo changes no agent settings or installed skills.
 | `goal-pcv` | This repo's `skills/goal-pcv/` | Plan, implement, verify, and ship a draft PR |
 | `pr-review` | This repo's `skills/pr-review/` | Combine its review with Ponytail review, verify findings, and draft comments |
 | `ani-design` | This repo's `skills/ani-design/` | Capture the grilling discussion in the project's usual design-doc tool |
+| `mini-teach-me-video` | This repo's `skills/mini-teach-me-video/` | Make a narrated teaching video at the requested depth |
+| `mini-teach-me-poster` | This repo's `skills/mini-teach-me-poster/` | Make a poster, single-page PDF, or banner with the same teaching approach |
 | `_profiles` | This repo's `skills/_profiles/` | Model choices shared by the adapters |
+| `teach` | [Matt Pocock's teaching skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) | Continue a learning mission over multiple sessions |
 | `grill-me` and `grilling` | [Matt Pocock's skills](https://www.aihero.dev/skills-grill-me) | Explore decisions before implementation |
 | Additional upstream skills | [Restore list](#additional-skills-to-restore) | Writing, debugging, testing, research, and design |
 | Full Ponytail plugin | [Dietrich Gebert's Ponytail](https://github.com/DietrichGebert/ponytail) | Implementation guidance, review and companion skills, and native integration |
@@ -28,6 +31,8 @@ reading level for new prose, including reports, feedback, blockers, comments,
 and documentation. Independent agents receive the same guidance. Executable
 syntax, identifiers, exact contracts, quoted evidence, and report fields remain
 unchanged. `ani-design` includes this writing preference in its own instructions.
+Both mini teaching skills also require ASD-STE100 English, at approximately a
+10th-grade reading level, for their narration and visible explanations.
 
 ## Prerequisites
 
@@ -43,6 +48,10 @@ unchanged. `ani-design` includes this writing preference in its own instructions
 - The target project's validation tools and access to any supplied issue-tracker
   or design links. An issue tracker, such as Linear or Jira, is not mandatory when
   no issue is linked.
+- For a teaching video, available speech synthesis and video rendering tools or
+  an encoder such as FFmpeg. For a poster, PDF or design/export tools. Follow the
+  relevant tool skills. These skill files do not install media software or grant
+  access to a paid service; they report missing capabilities as blockers.
 
 ## 1. Copy the local workflow bundle
 
@@ -57,12 +66,12 @@ agent_skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
 
 (
   set -eu
-  for name in goal-pcv pr-review ani-design _profiles; do
+  for name in goal-pcv pr-review ani-design mini-teach-me-video mini-teach-me-poster _profiles; do
     test -d "skills/$name"
   done
   agent_backup_dir="$(mktemp -d "$HOME/.devspace-agent-backup.XXXXXX")"
   mkdir -p "$agent_skills_dir"
-  for name in goal-pcv pr-review ani-design _profiles; do
+  for name in goal-pcv pr-review ani-design mini-teach-me-video mini-teach-me-poster _profiles; do
     if [ -e "$agent_skills_dir/$name" ] || [ -L "$agent_skills_dir/$name" ]; then
       mv "$agent_skills_dir/$name" "$agent_backup_dir/$name"
     fi
@@ -76,14 +85,14 @@ Keep `_profiles`, `goal-pcv`, and `pr-review` as siblings. Copy each skill's com
 directory, including references, adapters, and discovery metadata. Installing
 only its `SKILL.md` breaks the supporting references. Use the manual bundle copy
 above for these local skills so the sibling profiles are retained.
-`ani-design` is self-contained and can also be copied on its own; it has no
-adapter or model-profile dependency.
+`ani-design`, `mini-teach-me-video`, and `mini-teach-me-poster` are self-contained
+and can each be copied on their own; they have no adapter or profile dependency.
 
 To undo the copy, move the newly installed entries aside and restore the entries
 from the printed backup directory. If an entry had no previous backup, leave it
 absent. Back up the bundle again before applying future updates.
 
-## 2. Install Grilling
+## 2. Install Teach and Grilling
 
 The commands below use the [skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 to install selected upstream skills globally for both agents. Remove either
@@ -93,11 +102,17 @@ fetch current upstream content rather than restore a pinned version.
 
 ```bash
 npx skills@latest add mattpocock/skills \
-  --skill grill-me --skill grilling --global --agent codex claude-code --copy
+  --skill teach --skill grill-me --skill grilling --global --agent codex claude-code --copy
 ```
 
 `grill-me` calls `grilling`; if the host cannot run that wrapper, explicitly ask
 it to load and follow the `grilling` skill.
+
+The upstream teaching skill is named `teach`, rather than `teach-me`. Install its
+whole directory, including its format references. It manages a teaching workspace
+for an ongoing learning mission. The mini skills are complementary formats and
+can reuse relevant learning context; they do not require a full teaching session
+or create course records automatically. Third-party teaching files stay upstream.
 
 The CLI manages its own agent installation paths; see its
 [agent directory reference](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
@@ -164,7 +179,8 @@ this repo does not write native hook configuration files.
 ## 4. Check discovery and use the skills
 
 Start a fresh agent session and ask it to list the available skills. Confirm it
-can find `goal-pcv`, `pr-review`, `ani-design`, `grill-me`, `grilling`, and the plugin's main and
+can find `goal-pcv`, `pr-review`, `ani-design`, both `mini-teach-me-*` skills,
+`teach`, `grill-me`, `grilling`, and the plugin's main and
 review skills (`ponytail:ponytail` and `ponytail:ponytail-review`, or their exposed
 host names). Confirm there is one active Ponytail install.
 Ask it to read its `goal-pcv` adapter and linked profile without starting the
@@ -174,6 +190,9 @@ unknown main-session settings alone should not cause a model warning.
 | Task | Codex | Claude Code |
 | --- | --- | --- |
 | Discuss an idea | `$grill-me <idea>` | `/grill-me <idea>` |
+| Start or continue teaching | `$teach <concept>` | `/teach <concept>` |
+| Create a teaching video | `$mini-teach-me-video <concept>` | `/mini-teach-me-video <concept>` |
+| Create a teaching poster | `$mini-teach-me-poster <concept>` | `/mini-teach-me-poster <concept>` |
 | Capture the agreed design | `$ani-design` | `/ani-design` |
 | Enable Ponytail full mode | `$ponytail:ponytail full` | `/ponytail full` |
 | Small implementation | `$goal-pcv light: <task>` | `/goal-pcv light: <task>` |
@@ -193,6 +212,20 @@ ASD-STE100 English at approximately a 10th-grade reading level. Supply the
 destination or examples if the agent cannot discover them. It creates the doc
 without starting implementation or creating tasks.
 
+The mini teaching skills ask how deep to go when that choice is unclear and
+calibrate knowledge per concept. They use only the levels the topic needs.
+For a PR, a **10000 foot view** might cover the business problem, **1000 foot**
+the service or monorepo directory, **100 foot** the file or related files, and
+**10 foot** a small component or precise behavior. These are examples, not fixed
+mappings or required chapters. Deep detail is for an explicit request or an
+already narrow concept; a broad overview does not require a dive into code.
+
+Both skills cross-check central claims, curate useful visuals, and use official
+brand assets and established icon libraries when relevant. Known concepts get
+less explanation. A video includes narration and captions or a transcript; a
+poster stays legible at its intended size. Prepared source material is labeled
+incomplete if rendering fails.
+
 `goal-pcv` loads Ponytail's main skill in full mode for planning and implementation
 unless you select another mode or disable it. Its full-lane PR review calls
 `pr-review`, which must run Ponytail's review skill on the same diff in both of
@@ -211,6 +244,7 @@ permissions.
 ## Other agents
 
 Cursor, Gemini, and other harnesses need their own profile, per-skill adapters,
-and any discovery metadata their host requires before using this workflow bundle.
+and any required discovery metadata for `goal-pcv` and `pr-review`. The design
+and mini teaching skills have shared instructions and use available host tools.
 See the [root README](../README.md#agent-skills). Installing an external skill for
 one of those agents does not add the missing workflow adapters automatically.
