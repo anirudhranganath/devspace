@@ -17,6 +17,10 @@ settings, and an agent workflow. Nothing is applied just by cloning this repo.
   Claude adapters.
 - `skills/ani-design/`: capture a grilling session in a brief, grounded design doc
   using the project's usual documentation tool and reference structure.
+- `skills/mini-teach-me-video/`: create a researched, narrated teaching video with
+  four levels of detail and a prior-knowledge check.
+- `skills/mini-teach-me-poster/`: explain a concept at the same four levels in a
+  visual poster, single-page PDF, or banner.
 - `skills/_profiles/`: model families, reasoning settings, and fallback choices
   reused by the adapters.
 - `make_mac_windows.sh`: the existing Windows-style keyboard setup, kept separate
@@ -80,7 +84,7 @@ was present in the source setup.
 ## Agent skills
 
 See the [agent setup guide](agent-setup/README.md) for backup/copy commands,
-Grilling and full Ponytail plugin installation, prerequisites, and usage examples.
+Teach, Grilling, and full Ponytail plugin installation, prerequisites, and usage examples.
 
 Shared instructions live in each skill's `SKILL.md` and any `references/` files.
 For `goal-pcv` and `pr-review`, `adapters/` contain guidance for the running harness. The sibling `_profiles/`
@@ -103,7 +107,8 @@ contracts, quoted evidence, and required report formats remain intact.
 
 To install manually, back up existing skills and copy the selected skill's entire
 directory into the harness's skills directory. For `goal-pcv` and `pr-review`,
-also copy `_profiles/`, preserving it as a sibling. `ani-design` is self-contained.
+also copy `_profiles/`, preserving it as a sibling. `ani-design` and both
+`mini-teach-me-*` skills are self-contained.
 For Codex, the destination is `${CODEX_HOME:-$HOME/.codex}/skills/`;
 for the existing Claude layout, it is `~/.claude/skills/`. Include references,
 adapters, and existing discovery metadata. This repo does not install or replace
@@ -133,6 +138,18 @@ the corresponding slash commands.
   open questions instead of inventing decisions. Its shared instructions need no
   model-specific adapters or profile.
 
+- `mini-teach-me-video`: invoke with `$mini-teach-me-video <concept>` for a
+  podcast-style video. It researches the topic, calibrates prior knowledge, and
+  progresses through the 10000, 1000, 100, and 10 foot views.
+- `mini-teach-me-poster`: invoke with `$mini-teach-me-poster <concept>` for the
+  same teaching approach in a single-page PDF, poster, or banner. Both mini skills
+  use ASD-STE100 English and curated visuals. Rendering needs available media or
+  PDF/design tools; missing capabilities are reported rather than hidden.
+
+Matt Pocock's upstream `teach` skill provides ongoing teaching sessions. Its
+source and install selection are recorded alongside Grilling in the setup guide.
+The mini skills can reuse that learning context and also work independently.
+
 Git identity and authenticated GitHub CLI (`gh`) are needed for shipping. Review
 of remote PRs needs GitHub read access; validation needs the target repo's tools.
 Linked issues from an issue tracker, such as Linear or Jira, and design documents
@@ -143,12 +160,12 @@ or `create-pr`, following its guides. If none is provided or required, the workf
 uses generic Git/`gh` draft-PR instructions. Company-specific guides, private
 examples, existing-repository references, and credentials are excluded.
 
-To add another harness, such as Cursor or Gemini, add its YAML profile and a
-matching adapter to each skill that supports it, then link that adapter from the
-skill's entrypoint. Keep workflow rules in the skill and model choices in the
-profile. Add only the discovery metadata that the new harness needs; do not copy
-the workflow into a second implementation. Copying profiles without adapters does
-not enable support for a new harness.
+To add another harness, such as Cursor or Gemini, add its YAML profile and matching
+adapters for `goal-pcv` and `pr-review`, then link them from the entrypoints. Keep
+workflow rules in each skill and model choices in the profile. The self-contained
+design and mini teaching skills use the host's available tools without model
+profiles. Add only the discovery metadata the new harness needs; do not copy a
+workflow into a second implementation. Profiles alone do not enable a new harness.
 
 ## Windows-style keyboard shortcuts
 
